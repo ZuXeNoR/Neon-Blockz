@@ -24,7 +24,7 @@ native iOS app.
 
 - C++17 compiler
 - CMake 3.16 or newer
-- SFML 2.6 or newer
+- SFML 2.6.x (SFML 3 is not compatible yet)
 
 Install SFML using your platform's package manager. For example:
 
@@ -33,7 +33,15 @@ Install SFML using your platform's package manager. For example:
 sudo apt-get install cmake g++ libsfml-dev
 
 # macOS with Homebrew
-brew install cmake sfml
+brew install cmake sfml@2
+```
+
+On macOS, Homebrew installs `sfml@2` as a keg-only formula. Point CMake at its
+package configuration when configuring:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DSFML_DIR="$(brew --prefix sfml@2)/lib/cmake/SFML"
 ```
 
 ### Build
