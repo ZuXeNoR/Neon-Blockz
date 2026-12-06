@@ -1,0 +1,19 @@
+# CMake
+/build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/Testing/
+
+# IDE and operating system files
+.DS_Store
+.idea/
+.vscode/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Build products
+*.app/
+*.dSYM/
+/tetris/tests
