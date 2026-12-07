@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A00000000000000000000004"
-               BuildableName = "NeonTetris.app"
-               ReferencedContainer = "container:NeonTetris.xcodeproj">
+               BuildableName = "NeonBlockz.app"
+               ReferencedContainer = "container:NeonBlockz.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A00000000000000000000004"
-            BuildableName = "NeonTetris.app"
-            ReferencedContainer = "container:NeonTetris.xcodeproj">
+            BuildableName = "NeonBlockz.app"
+            ReferencedContainer = "container:NeonBlockz.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,8 +61,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A00000000000000000000004"
-            BuildableName = "NeonTetris.app"
-            ReferencedContainer = "container:NeonTetris.xcodeproj">
+            BuildableName = "NeonBlockz.app"
+            ReferencedContainer = "container:NeonBlockz.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

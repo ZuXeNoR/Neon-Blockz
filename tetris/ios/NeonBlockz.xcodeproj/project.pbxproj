@@ -16,7 +16,7 @@
 		A00000000000000000000005 /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
 		A00000000000000000000006 /* ../game.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ../game.hpp; sourceTree = "<group>"; };
 		A00000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A00000000000000000000008 /* NeonTetris.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeonTetris.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000008 /* NeonBlockz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeonBlockz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,7 +44,7 @@
 		A00000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000008 /* NeonTetris.app */,
+				A00000000000000000000008 /* NeonBlockz.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -52,9 +52,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A00000000000000000000004 /* NeonTetris */ = {
+		A00000000000000000000004 /* NeonBlockz */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A00000000000000000000011 /* Build configuration list for PBXNativeTarget "NeonTetris" */;
+			buildConfigurationList = A00000000000000000000011 /* Build configuration list for PBXNativeTarget "NeonBlockz" */;
 			buildPhases = (
 				A00000000000000000000009 /* Sources */,
 				A0000000000000000000000A /* Frameworks */,
@@ -64,9 +64,9 @@
 			);
 			dependencies = (
 			);
-			name = NeonTetris;
-			productName = NeonTetris;
-			productReference = A00000000000000000000008 /* NeonTetris.app */;
+			name = NeonBlockz;
+			productName = NeonBlockz;
+			productReference = A00000000000000000000008 /* NeonBlockz.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -78,7 +78,7 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2720;
 			};
-			buildConfigurationList = A00000000000000000000010 /* Build configuration list for PBXProject "NeonTetris" */;
+			buildConfigurationList = A00000000000000000000010 /* Build configuration list for PBXProject "NeonBlockz" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -91,7 +91,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A00000000000000000000004 /* NeonTetris */,
+				A00000000000000000000004 /* NeonBlockz */,
 			);
 		};
 /* End PBXProject section */
@@ -215,7 +215,7 @@
 					"-framework",
 					CoreGraphics,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.zuxenor.NeonTetris;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zuxenor.NeonBlockz;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				TARGETED_DEVICE_FAMILY = 1;
@@ -238,7 +238,7 @@
 					"-framework",
 					CoreGraphics,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.zuxenor.NeonTetris;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zuxenor.NeonBlockz;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				TARGETED_DEVICE_FAMILY = 1;
@@ -248,7 +248,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A00000000000000000000010 /* Build configuration list for PBXProject "NeonTetris" */ = {
+		A00000000000000000000010 /* Build configuration list for PBXProject "NeonBlockz" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A00000000000000000000012 /* Debug */,
@@ -257,7 +257,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A00000000000000000000011 /* Build configuration list for PBXNativeTarget "NeonTetris" */ = {
+		A00000000000000000000011 /* Build configuration list for PBXNativeTarget "NeonBlockz" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A00000000000000000000014 /* Debug */,

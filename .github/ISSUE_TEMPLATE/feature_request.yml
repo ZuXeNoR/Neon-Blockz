@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to Neon Tetris.
+description: Suggest an improvement to Neon Blockz.
 labels: [enhancement]
 body:
   - type: textarea

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-We are committed to making participation in Neon Tetris respectful and
+We are committed to making participation in Neon Blockz respectful and
 welcoming to everyone.
 
 Examples of expected behavior include being considerate, communicating

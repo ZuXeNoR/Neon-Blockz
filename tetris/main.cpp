@@ -18,7 +18,7 @@ sf::Color alpha(sf::Color color, int opacity) {
 
 class Screen {
 public:
-    sf::RenderWindow window{sf::VideoMode(960, 820), "NEON / TETRIS", sf::Style::Titlebar | sf::Style::Close};
+    sf::RenderWindow window{sf::VideoMode(960, 820), "NEON / BLOCKZ", sf::Style::Titlebar | sf::Style::Close};
     sf::Font font;
 
     bool loadFont(const char* supplied) {
@@ -78,7 +78,7 @@ struct Spark { sf::Vector2f position, velocity; float life; sf::Color color; };
 int main(int argc, char** argv) {
     Screen screen;
     if (!screen.loadFont(argc > 1 ? argv[1] : nullptr)) {
-        std::cerr << "No font found. Run neon_tetris /path/to/font.ttf\n";
+        std::cerr << "No font found. Run neon_blockz /path/to/font.ttf\n";
         return 1;
     }
     screen.window.setVerticalSyncEnabled(true);
@@ -176,7 +176,7 @@ int main(int argc, char** argv) {
         for (int x = 0; x < 960; x += 40) screen.box(static_cast<float>(x), 0, 1, height, {16, 22, 40});
         for (int y = 0; y < 820; y += 40) screen.box(0, static_cast<float>(y), width, 1, {16, 22, 40});
         screen.text("N E O N", 60, 34, 42, cyan);
-        screen.text("/  T E T R I S", 266, 47, 26);
+        screen.text("/  B L O C K Z", 266, 47, 26);
         screen.text("DROP INTO THE AFTERGLOW", 62, 91, 12, muted);
         screen.text("01  /  ENDLESS ARCADE", 701, 64, 12, pink);
         screen.box(60, 116, 840, 1, {43, 53, 79});
@@ -227,7 +227,7 @@ int main(int argc, char** argv) {
         for (const auto& spark : sparks)
             screen.box(spark.position.x, spark.position.y, 3, 3, alpha(spark.color, static_cast<int>(spark.life * 255)));
         if (flash > 0) {
-            const char* messages[] = {"", "SINGLE", "DOUBLE", "TRIPLE", "TETRIS!"};
+            const char* messages[] = {"", "SINGLE", "DOUBLE", "TRIPLE", "QUAD!"};
             screen.text(messages[game.lastClear], 421, 103, 18, alpha(pink, static_cast<int>(flash * 318)));
         }
         if (!started || paused || game.over) {

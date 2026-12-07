@@ -1,10 +1,10 @@
-# Neon Tetris
+# Neon Blockz
 
 A neon-styled falling-block puzzle game with a C++17 desktop edition and a
 native iOS app.
 
 <p align="center">
-  <img src="tetris/ios/Assets.xcassets/Logo.imageset/Logo.png" width="180" alt="Neon Tetris logo">
+  <img src="tetris/ios/Assets.xcassets/Logo.imageset/Logo.png" width="180" alt="Neon Blockz logo">
 </p>
 
 [![CI](https://github.com/ZuXeNoR/Neon-Tetris/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuXeNoR/Neon-Tetris/actions/workflows/ci.yml)
@@ -57,13 +57,13 @@ ctest --test-dir build --output-on-failure
 Run the game:
 
 ```sh
-./build/neon_tetris
+./build/neon_blockz
 ```
 
 If no system font is found, pass a font file path:
 
 ```sh
-./build/neon_tetris /path/to/font.ttf
+./build/neon_blockz /path/to/font.ttf
 ```
 
 The game checks common Arial and DejaVu Sans locations. No downloaded images
@@ -90,7 +90,7 @@ for the current desktop session.
 
 ## iOS
 
-Open `tetris/ios/NeonTetris.xcodeproj` in Xcode, select the **NeonTetris** scheme,
+Open `tetris/ios/NeonBlockz.xcodeproj` in Xcode, select the **NeonBlockz** scheme,
 and choose an iOS simulator or connected device. For a physical device, select
 your Apple development team under **Signing & Capabilities** and use automatic
 signing. The app targets iOS 15 or later and supports portrait orientation.
@@ -116,4 +116,4 @@ game.
 
 ## License
 
-Neon Tetris is available under the [MIT License](LICENSE).
+Neon Blockz is available under the [MIT License](LICENSE).

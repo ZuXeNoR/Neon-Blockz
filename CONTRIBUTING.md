@@ -14,7 +14,7 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-The iOS app can be opened from `tetris/ios/NeonTetris.xcodeproj` in Xcode.
+The iOS app can be opened from `tetris/ios/NeonBlockz.xcodeproj` in Xcode.
 See the root [README](README.md) for platform-specific setup and gameplay
 instructions.
 
