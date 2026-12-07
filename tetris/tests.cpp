@@ -24,6 +24,16 @@ int main() {
     check(game.active.kind == replacement, "hold allowed once per piece");
     game.hardDrop();
     check(!game.holdUsed && game.score > 0, "hard drop scores and restores hold");
+    const std::string saved = game.serialize();
+    tetris::Game restored(7);
+    check(restored.restore(saved), "saved game restores");
+    check(restored.serialize() == saved, "restored game preserves its full state");
+    restored.hardDrop();
+    game.hardDrop();
+    check(restored.serialize() == game.serialize(), "restored game continues with the same piece sequence");
+    const std::string beforeInvalidRestore = restored.serialize();
+    check(!restored.restore("invalid save data"), "invalid save data is rejected");
+    check(restored.serialize() == beforeInvalidRestore, "invalid save data leaves the game unchanged");
     game.board = {};
     game.board[19].fill(1);
     game.board[18].fill(2);

@@ -45,6 +45,7 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
     int lockResets;
 }
 - (void)suspend;
+- (void)saveProgress;
 @end
 
 @implementation GameView
@@ -76,6 +77,16 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
         [buttons addObject:button];
     }
     controls = buttons;
+    NSString* savedState = [[NSUserDefaults standardUserDefaults] stringForKey:@"savedGame"];
+    if (savedState) {
+        if (game.restore(std::string(savedState.UTF8String))) {
+            started = true;
+            paused = !game.over;
+        } else {
+            NSLog(@"Discarding invalid saved game state.");
+            [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"savedGame"];
+        }
+    }
     playButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [playButton setTitle:@"PLAY" forState:UIControlStateNormal];
     playButton.titleLabel.font = [UIFont boldSystemFontOfSize:20];
@@ -141,12 +152,20 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
     paused = false;
     [self resetTimers];
     [self updateControls];
+    [self saveProgress];
+}
+
+- (void)saveProgress {
+    if (!started) return;
+    NSString* savedState = [NSString stringWithUTF8String:game.serialize().c_str()];
+    [[NSUserDefaults standardUserDefaults] setObject:savedState forKey:@"savedGame"];
 }
 
 - (void)suspend {
     if (started && !game.over) paused = true;
     repeatingAction = -1;
     previousTime = 0;
+    [self saveProgress];
     [self updateControls];
     [self setNeedsDisplay];
 }
@@ -154,6 +173,7 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
 - (void)afterLock {
     if (game.lastClear) flash = 0.6;
     [self resetTimers];
+    [self saveProgress];
     [self updateControls];
 }
 
@@ -174,6 +194,7 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
         case 6: game.hardDrop(); [self afterLock]; break;
     }
     if (adjusted && grounded > 0 && lockResets < 15) { grounded = 0; ++lockResets; }
+    [self saveProgress];
     [self updateControls];
     [self setNeedsDisplay];
 }
@@ -182,6 +203,7 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
     if (button.tag == 7) {
         paused = !paused;
         repeatingAction = -1;
+        [self saveProgress];
         [self updateControls];
         [self setNeedsDisplay];
     } else {
@@ -208,7 +230,10 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
     }
     gravity += dt;
     if (gravity >= game.fallInterval()) {
-        if (game.move(0, 1)) grounded = 0;
+        if (game.move(0, 1)) {
+            grounded = 0;
+            [self saveProgress];
+        }
         gravity = 0;
     }
     auto below = game.active;

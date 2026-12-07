@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <array>
 #include <random>
+#include <sstream>
+#include <string>
 
 namespace tetris {
 constexpr int columns = 10;
@@ -33,6 +35,63 @@ public:
     bool over = false, holdUsed = false;
 
     explicit Game(unsigned seed = std::random_device{}()) : random(seed) { reset(); }
+
+    std::string serialize() const {
+        std::ostringstream output;
+        output << 1 << ' ' << score << ' ' << lines << ' ' << lastClear << ' '
+               << over << ' ' << holdUsed << ' ' << held;
+        for (const auto& row : board)
+            for (int cell : row) output << ' ' << cell;
+        output << ' ' << active.kind << ' ' << active.x << ' ' << active.y;
+        for (auto cell : active.cells) output << ' ' << cell.x << ' ' << cell.y;
+        for (int kind : next) output << ' ' << kind;
+        output << ' ' << bagIndex;
+        for (int kind : bag) output << ' ' << kind;
+        output << ' ' << random;
+        return output.str();
+    }
+
+    bool restore(const std::string& state) {
+        std::istringstream input(state);
+        Game candidate = *this;
+        int version, savedOver, savedHoldUsed;
+        if (!(input >> version >> candidate.score >> candidate.lines >> candidate.lastClear
+              >> savedOver >> savedHoldUsed >> candidate.held) || version != 1)
+            return false;
+        candidate.over = savedOver != 0;
+        candidate.holdUsed = savedHoldUsed != 0;
+        for (auto& row : candidate.board)
+            for (int& cell : row)
+                if (!(input >> cell) || cell < 0 || cell > 7) return false;
+        if (!(input >> candidate.active.kind >> candidate.active.x >> candidate.active.y) ||
+            candidate.active.kind < 0 || candidate.active.kind >= static_cast<int>(shapes.size()))
+            return false;
+        for (auto& cell : candidate.active.cells)
+            if (!(input >> cell.x >> cell.y) || cell.x < 0 || cell.x > 3 || cell.y < 0 || cell.y > 3)
+                return false;
+        for (int& kind : candidate.next)
+            if (!(input >> kind) || kind < 0 || kind >= static_cast<int>(shapes.size()))
+                return false;
+        if (!(input >> candidate.bagIndex) || candidate.bagIndex < 0 || candidate.bagIndex > 7)
+            return false;
+        std::array<bool, 7> seen{};
+        for (int& kind : candidate.bag) {
+            if (!(input >> kind) || kind < 0 || kind >= static_cast<int>(shapes.size()) || seen[kind])
+                return false;
+            seen[kind] = true;
+        }
+        if (!(input >> candidate.random) || candidate.score < 0 || candidate.lines < 0 ||
+            candidate.lastClear < 0 || candidate.lastClear > 4 ||
+            (savedOver != 0 && savedOver != 1) || (savedHoldUsed != 0 && savedHoldUsed != 1) ||
+            candidate.held < -1 || candidate.held >= static_cast<int>(shapes.size()) ||
+            candidate.active.x < -4 || candidate.active.x > columns ||
+            candidate.active.y < -4 || candidate.active.y >= rows)
+            return false;
+        input >> std::ws;
+        if (!input.eof()) return false;
+        *this = candidate;
+        return true;
+    }
 
     void reset() {
         board = {};
