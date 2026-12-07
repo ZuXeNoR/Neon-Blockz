@@ -263,7 +263,7 @@ void block(CGFloat x, CGFloat y, CGFloat size, unsigned color, bool ghost = fals
     (void)rect;
     UIColor* cyan = rgb(0x3CEBFF);
     UIColor* muted = rgb(0x8A9AB8);
-    label(@"N E O N / TETRIS", 16, 10, 22, cyan);
+    label(@"N E O N / BLOCKZ", 16, 10, 22, cyan);
     label([NSString stringWithFormat:@"SCORE %d", game.score], 16, 49, 15, UIColor.whiteColor);
     label([NSString stringWithFormat:@"LEVEL %d  /  LINES %d", game.level(), game.lines], 16, 74, 12, muted);
     CGRect board = [self boardRect];

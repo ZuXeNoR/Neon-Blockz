@@ -1,4 +1,4 @@
-# Neon Tetris logo
+# Neon Blockz logo
 
 Created with the built-in imagegen tool. App icon and in-game logo are bundled
 in `Assets.xcassets`. The opaque square artwork is resized to 1024 × 1024 for iOS;
