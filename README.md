@@ -97,7 +97,9 @@ signing. The app targets iOS 15 or later and supports portrait orientation.
 
 Tap **PLAY**, then use the on-screen arrows, rotation, **HOLD**, **DOWN**, and
 **DROP** controls. **PAUSE** stops play; leaving the app pauses it automatically.
-Game progress resets when the app process closes.
+Your current game is saved on the device as you play. Reopen the app and tap
+**RESUME** to continue; starting a new game after game over replaces the saved
+game.
 
 ## Project layout
 
